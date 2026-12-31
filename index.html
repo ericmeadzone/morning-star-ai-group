@@ -298,6 +298,7 @@
 <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5.5V11c0 5.2-3.4 8.6-8 10.5C7.4 19.6 4 16.2 4 11V5.5L12 2Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><polyline points="3,11 12,4 21,11"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3 L14 10 L21 10 L15.3 14.2 L17.3 21 L12 16.9 L6.7 21 L8.7 14.2 L3 10 L10 10 Z"/></symbol>
 </defs>
 </svg>
@@ -402,12 +403,13 @@
         <p>AI for the work that happens on every jobsite.</p>
         <span class="go">Explore Bearing <svg class="icon"><use href="#i-arrow"/></svg></span>
       </a>
-      <div class="card">
-        <div class="card-icon"><svg class="icon"><use href="#i-star"/></svg></div>
-        <span class="tag-pill">In development</span>
-        <h3>Future applications</h3>
-        <p>More industries. More impact. The same approach, applied to new industries.</p>
-      </div>
+      <a href="#/services/stewart" class="card card-link" data-link>
+        <div class="card-icon"><svg class="icon"><use href="#i-home"/></svg></div>
+        <span class="tag-pill">Property management</span>
+        <h3>Stewart</h3>
+        <p>AI for the care behind every home you manage.</p>
+        <span class="go">Explore Stewart <svg class="icon"><use href="#i-arrow"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -479,7 +481,7 @@
     <span class="num-tag">03 / Services &amp; Products</span>
     <div class="eyebrow" style="margin-top:16px;">Services &amp; Products</div>
     <h1>One approach. Multiple ways to work with it.</h1>
-    <p class="lede" style="margin-top:18px;">Engage Morning Star to build a fabric around your own workflows, or put an existing application &mdash; Cadence, Bearing &mdash; to work right away.</p>
+    <p class="lede" style="margin-top:18px;">Engage Morning Star to build a fabric around your own workflows, or start with one of our applications &mdash; Cadence, Bearing, or Stewart.</p>
   </div>
 </section>
 <section class="route-panel tight" data-route="services" style="border-top:1px solid var(--line);">
@@ -522,12 +524,13 @@
         <p>Construction intelligence for what happens on the jobsite.</p>
         <span class="go">Explore Bearing <svg class="icon"><use href="#i-arrow"/></svg></span>
       </a>
-      <div class="card">
-        <div class="card-icon"><svg class="icon"><use href="#i-star"/></svg></div>
-        <span class="tag-pill">In development</span>
-        <h3>Future applications</h3>
-        <p>More industries. More impact. The same approach, applied to new industries.</p>
-      </div>
+      <a href="#/services/stewart" class="card card-link" data-link>
+        <div class="card-icon"><svg class="icon"><use href="#i-home"/></svg></div>
+        <span class="tag-pill">Property management</span>
+        <h3>Stewart</h3>
+        <p>Property management intelligence for the homes, homeowners, and cleaners in your care.</p>
+        <span class="go">Explore Stewart <svg class="icon"><use href="#i-arrow"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -593,10 +596,35 @@
   </div>
 </section>
 
+<!-- ============ STEWART ============ -->
+<section class="route-panel" data-route="stewart">
+  <div class="container">
+    <span class="num-tag">06 / Stewart</span>
+    <div class="split" style="margin-top:24px;">
+      <div>
+        <div class="eyebrow">Application / Property management</div>
+        <h1 class="page-head" style="font-size:clamp(28px,4vw,42px);margin-top:14px;">Stewart</h1>
+        <p class="lede" style="margin-top:16px;">Property management intelligence for companies that care for privately owned homes.</p>
+        <div class="chip-strip" style="margin-top:22px;">
+          <span class="chip">Homeowner messages</span><span class="chip">Inventory</span><span class="chip">Housekeeping</span><span class="chip">Daily briefing</span>
+        </div>
+        <ul class="checklist">
+          <li><svg class="icon"><use href="#i-check"/></svg>Homeowner replies drafted for your approval</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Room-by-room inventory and shopping lists</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Phone checklists and photos for cleaners</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>A daily briefing drawn from your own records</li>
+        </ul>
+        <div class="cta-row"><a href="#/contact" class="btn btn-primary" data-link>Talk to us about Stewart</a></div>
+      </div>
+      <div class="screenshot-frame"><div class="grain"></div><div class="note"><svg class="icon"><use href="#i-photo"/></svg><br>Product preview &mdash; coming soon</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ COMPANY ============ -->
 <section class="route-panel" data-route="company">
   <div class="container page-head">
-    <span class="num-tag">06 / Company</span>
+    <span class="num-tag">07 / Company</span>
     <div class="eyebrow" style="margin-top:16px;">Company</div>
     <h1>Technology built for the real world.</h1>
     <p class="lede" style="margin-top:18px;">Morning Star builds intelligent systems for environments where context, decisions, and accountability matter.</p>
@@ -620,7 +648,7 @@
 <!-- ============ RESOURCES ============ -->
 <section class="route-panel" data-route="resources">
   <div class="container page-head">
-    <span class="num-tag">07 / Resources</span>
+    <span class="num-tag">08 / Resources</span>
     <div class="eyebrow" style="margin-top:16px;">Resources</div>
     <h1>Ideas, evidence, and the technology behind Morning Star.</h1>
     <p class="lede" style="margin-top:18px;">Explore how the Intelligence Fabric is designed &mdash; and what it will make possible.</p>
@@ -664,7 +692,7 @@
 <!-- ============ CONTACT ============ -->
 <section class="route-panel" data-route="contact">
   <div class="container page-head">
-    <span class="num-tag">08 / Talk to us</span>
+    <span class="num-tag">09 / Talk to us</span>
     <div class="eyebrow" style="margin-top:16px;">Start a conversation</div>
     <h1>See what intelligence can make possible.</h1>
     <p class="lede" style="margin-top:18px;">Tell us what happens in your business, where context gets lost, and what you want the next generation of intelligence to do.</p>
@@ -723,18 +751,20 @@
     services: 'Services & Products — Morning Star AI Group',
     cadence: 'Cadence — Morning Star AI Group',
     construction: 'Bearing — Morning Star AI Group',
+    stewart: 'Stewart — Morning Star AI Group',
     company: 'Company — Morning Star AI Group',
     resources: 'Resources — Morning Star AI Group',
     contact: 'Talk to us — Morning Star AI Group'
   };
 
-  var navActiveMap = { home:'', fabric:'fabric', services:'services', cadence:'services', construction:'services', company:'company', resources:'resources', contact:'' };
+  var navActiveMap = { home:'', fabric:'fabric', services:'services', cadence:'services', construction:'services', stewart:'services', company:'company', resources:'resources', contact:'' };
 
   function currentRoute(){
     var h = (location.hash || '#/').replace(/^#\/?/, '');
     if(h === '' ) return 'home';
     if(h === 'services/cadence') return 'cadence';
     if(h === 'services/construction') return 'construction';
+    if(h === 'services/stewart') return 'stewart';
     if(panelGroups[h]) return h;
     return 'home';
   }
