@@ -708,13 +708,13 @@
         <div class="field full"><label for="f-message">What are you building?</label><textarea id="f-message" name="message" required></textarea></div>
       </div>
       <div class="cta-row">
-        <button type="submit" class="btn btn-primary" id="submit-btn">Send inquiry</button>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Email your inquiry</button>
         <a href="#/fabric" class="btn btn-quiet" data-link>Explore the Fabric first <svg class="icon" style="width:14px;height:14px"><use href="#i-arrow"/></svg></a>
       </div>
       <p class="form-status" id="form-status" role="status"></p>
     </form>
     <div class="contact-alt">
-      <div class="item"><div class="k">Email</div><div class="v">hello@morningstaraigroup.com</div></div>
+      <div class="item"><div class="k">Email</div><div class="v"><a href="mailto:hello@morningstaraigroup.com">hello@morningstaraigroup.com</a></div></div>
       <div class="item"><div class="k">Prefer to talk it through?</div><div class="v">Book a strategy call</div><p style="color:var(--ink-muted);font-size:13.5px;margin-top:8px;">A 30-minute conversation about where context is getting lost in your business today.</p></div>
     </div>
   </div>
@@ -801,43 +801,44 @@
   // ---- contact form ----
   var form = document.getElementById('inquiry-form');
   var status = document.getElementById('form-status');
-  var submitBtn = document.getElementById('submit-btn');
+  var CONTACT_EMAIL = 'hello@morningstaraigroup.com';
+  function showStatus(kind, text){
+    status.className = 'form-status show ' + kind;
+    status.textContent = text;
+  }
+  // The site has no server, so the inquiry opens as a ready-to-send email in
+  // the visitor's own email app. Never say it was sent: only they can send it.
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var data = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      company: form.company.value.trim(),
-      message: form.message.value.trim(),
-      submittedAt: new Date().toISOString()
-    };
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-    status.className = 'form-status';
-
-    function ok(){
-      status.textContent = 'Thanks — we’ve got it, and will be in touch shortly.';
-      if (window.msaigTrack) window.msaigTrack('inquiry_sent');
-      status.classList.add('show','ok');
-      form.reset();
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send inquiry';
-    }
-    function fallback(){
-      status.textContent = 'Thanks — please also email hello@morningstaraigroup.com so we’re sure to see this.';
-      status.classList.add('show','ok');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send inquiry';
-    }
-
-    if(typeof window.claude === 'undefined' || !window.claude.use){
-      fallback();
+    var name = form.elements['name'].value.trim();
+    var email = form.elements['email'].value.trim();
+    var company = form.elements['company'].value.trim();
+    var message = form.elements['message'].value.trim();
+    var missing = !name ? 'name' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'email' : !message ? 'message' : '';
+    if(missing){
+      showStatus('err', { name:'Please add your name.', email:'Please enter a valid email address.', message:'Please tell us what you’re building.' }[missing]);
+      form.elements[missing].focus();
       return;
     }
-    window.claude.use('db').then(function(db){
-      if(!db){ fallback(); return; }
-      return db.collection('inquiries').add(data).then(ok).catch(fallback);
-    }).catch(fallback);
+    var lines = ['Name: ' + name, 'Email: ' + email];
+    if(company) lines.push('Company: ' + company);
+    lines.push('', message);
+    var subject = 'Website inquiry from ' + name + (company ? ' (' + company + ')' : '');
+    var text = lines.join('\r\n');
+
+    showStatus('ok', 'Your email app should open with this message ready. Press send there to reach us. Nothing opened? Copy your message and email it to ' + CONTACT_EMAIL + '. ');
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn btn-ghost';
+    copy.style.cssText = 'display:flex;margin-top:12px;';
+    copy.textContent = 'Copy message';
+    copy.addEventListener('click', function(){
+      if(!navigator.clipboard){ copy.textContent = 'Couldn’t copy — please select the text above'; return; }
+      navigator.clipboard.writeText(text).then(function(){ copy.textContent = 'Copied'; }, function(){ copy.textContent = 'Couldn’t copy — please select the text above'; });
+    });
+    status.appendChild(copy);
+    if (window.msaigTrack) window.msaigTrack('inquiry_sent');
+    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
   });
 })();
 </script>
